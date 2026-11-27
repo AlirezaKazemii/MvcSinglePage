@@ -12,7 +12,7 @@ using MvcSinglePage.Models;
 namespace MvcSinglePage.Migrations
 {
     [DbContext(typeof(ProjectDbContext))]
-    [Migration("20261020100445_Init")]
+    [Migration("20261127192417_Init")]
     partial class Init
     {
         /// <inheritdoc />
@@ -41,7 +41,7 @@ namespace MvcSinglePage.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Person");
+                    b.ToTable("Persons");
                 });
 #pragma warning restore 612, 618
         }

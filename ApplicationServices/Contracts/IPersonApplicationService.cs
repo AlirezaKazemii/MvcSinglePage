@@ -4,9 +4,9 @@ namespace MvcSinglePage.ApplicationServices.Contracts
 {
     public interface IPersonApplicationService
     {
-        Task<List<GetPersonDto>> GetAllPerson();
-        Task Post(PostPersonDto postPersonDto);
-        Task Put(PutPersonDto putPersonDto);
+        Task Create(CreatePersonDto postPersonDto);
+        Task<List<GetPersonDto>> GetAllPerson();        
+        Task Update(UpdatePersonDto putPersonDto);
         Task Delete(DeletePersonDto deletePersonDto);
     }
 }

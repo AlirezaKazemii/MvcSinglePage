@@ -26,7 +26,7 @@ namespace MvcSinglePage.Controllers
         #region [- Create() -]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(PostPersonDto postPersonDto)
+        public async Task<IActionResult> Create(CreatePersonDto postPersonDto)
         {
             if (postPersonDto is null || !ModelState.IsValid)
             {
@@ -36,16 +36,25 @@ namespace MvcSinglePage.Controllers
                 });
             }
 
-            await _personApplicationService.Post(postPersonDto);
+            await _personApplicationService.Create(postPersonDto);
 
             return Json(new { message = "The person was successfully registered." });
         }
         #endregion
 
-        #region [- Edit() -]
+        #region [- GetAll() -]
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
+        {
+            var result = await _personApplicationService.GetAllPerson();
+            return Json(result);
+        }
+        #endregion
+
+        #region [- Update() -]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(PutPersonDto putPersonDto)
+        public async Task<IActionResult> Update(UpdatePersonDto putPersonDto)
         {
             if (putPersonDto is null || !ModelState.IsValid)
             {
@@ -55,7 +64,7 @@ namespace MvcSinglePage.Controllers
                 });
             }
 
-            await _personApplicationService.Put(putPersonDto);
+            await _personApplicationService.Update(putPersonDto);
 
             return Json(new { message = "The person's information was successfully edited." });
         }
@@ -76,15 +85,6 @@ namespace MvcSinglePage.Controllers
             await _personApplicationService.Delete(deletePersonDto);
 
             return Json(new { message = "The person was successfully deleted." });
-        }
-        #endregion
-
-        #region [- GetAll() -]
-        [HttpGet]
-        public async Task<IActionResult> GetAll()
-        {
-            var result = await _personApplicationService.GetAllPerson();
-            return Json(result);
         }
         #endregion
     }

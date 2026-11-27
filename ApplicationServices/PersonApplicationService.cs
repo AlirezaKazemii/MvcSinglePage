@@ -16,8 +16,8 @@ namespace MvcSinglePage.ApplicationServices
         }
         #endregion
 
-        #region [- Post() -]
-        public async Task Post(PostPersonDto postPersonDto)
+        #region [- Create() -]
+        public async Task Create(CreatePersonDto postPersonDto)
         {
             if (postPersonDto is null)
             {
@@ -29,12 +29,31 @@ namespace MvcSinglePage.ApplicationServices
                 LastName = postPersonDto.LastName,
 
             };
-            await _personRepository.Insert(person);
+            await _personRepository.Create(person);
         }
         #endregion
 
-        #region [- Put() -]
-        public async Task Put(PutPersonDto putPersonDto)
+        #region [- GetAllPerson() -]
+        public async Task<List<GetPersonDto>> GetAllPerson()
+        {
+            var persons = await _personRepository.SelectAll();
+            var getPersonDtos = new List<GetPersonDto>();
+            foreach (var item in persons)
+            {
+                var getPersonDto = new GetPersonDto()
+                {
+                    Id = item.Id,
+                    FirstName = item.FirstName,
+                    LastName = item.LastName,
+                };
+                getPersonDtos.Add(getPersonDto);
+            }
+            return getPersonDtos;
+        }
+        #endregion
+
+        #region [- Update() -]
+        public async Task Update(UpdatePersonDto putPersonDto)
         {
             if (putPersonDto is null)
             {
@@ -66,25 +85,6 @@ namespace MvcSinglePage.ApplicationServices
             };
             await _personRepository.Delete(Person);
         }
-        #endregion
-
-        #region [- GetAllPerson() -]
-        public async Task<List<GetPersonDto>> GetAllPerson()
-        {
-            var persons = await _personRepository.SelectAll();
-            var getPersonDtos = new List<GetPersonDto>();
-            foreach (var item in persons)
-            {
-                var getPersonDto = new GetPersonDto()
-                {
-                    Id = item.Id,
-                    FirstName = item.FirstName,
-                    LastName = item.LastName,
-                };
-                getPersonDtos.Add(getPersonDto);
-            }
-            return getPersonDtos;
-        } 
         #endregion
     }
 }

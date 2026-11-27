@@ -9,6 +9,7 @@ namespace MvcSinglePage.Models
         {
             
         }
-        public DbSet<Person> Person { get; set; }
+
+        public DbSet<Person> Persons { get; set; }
     }
 }

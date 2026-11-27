@@ -16,8 +16,8 @@ namespace MvcSinglePage.Models.Services.Repositories
         }
         #endregion
 
-        #region [- Insert() -]
-        public async Task Insert(Person person)
+        #region [- Create() -]
+        public async Task Create(Person person)
         {
             if (person is null)
             {
@@ -33,6 +33,47 @@ namespace MvcSinglePage.Models.Services.Repositories
 
                 throw;
             }
+        }
+        #endregion
+
+        #region [- SelectAll() -]
+        public async Task<List<Person>> SelectAll()
+        {
+            try
+            {
+                return await _projectDbContext.Persons.ToListAsync();
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
+        #endregion
+
+        #region [- GetPersonById() -]
+        public async Task<Person> GetPersonById(GetPersonByIdDto getPersonByIdDto)
+        {
+            if (getPersonByIdDto is null)
+            {
+                throw new ArgumentNullException(nameof(getPersonByIdDto));
+            }
+            try
+            {
+                var person = await _projectDbContext.Persons.FindAsync(getPersonByIdDto.Id);
+
+                if (person is null)
+                {
+                    throw new KeyNotFoundException("Person was not found.");
+                }
+                return person;
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+
         }
         #endregion
 
@@ -55,33 +96,7 @@ namespace MvcSinglePage.Models.Services.Repositories
             }
         }
         #endregion
-
-        #region [- GetPersonById() -]
-        public async Task<Person> GetPersonById(GetPersonByIdDto getPersonByIdDto)
-        {
-            if (getPersonByIdDto is null)
-            {
-                throw new ArgumentNullException(nameof(getPersonByIdDto));
-            }
-            try
-            {
-                var person = await _projectDbContext.Person.FindAsync(getPersonByIdDto.Id);
-
-                if (person is null)
-                {
-                    throw new KeyNotFoundException("Person was not found.");
-                }
-                return person;
-            }
-            catch (Exception)
-            {
-
-                throw;
-            }
-
-        }
-        #endregion
-
+                
         #region [- Delete() -]
         public async Task Delete(Person person)
         {
@@ -100,21 +115,6 @@ namespace MvcSinglePage.Models.Services.Repositories
                 throw;
             }
         }
-        #endregion
-
-        #region [- SelectAll() -]
-        public async Task<List<Person>> SelectAll()
-        {
-            try
-            {
-                return await _projectDbContext.Person.ToListAsync();
-            }
-            catch (Exception)
-            {
-
-                throw;
-            }
-        } 
         #endregion
     }
 }
